@@ -1,0 +1,445 @@
+{% load static %}
+
+<!-- Wok N' Roll - Asian Food Delivery -->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="keywords" content="restaurant, food, delivery, wok, egyptian, chinese, japanese">
+    <meta name="description" content="Wok N' Roll - Best Asian Food Delivery">
+    <title>{% block title %}Wok N' Roll | Egyptian Food Delivery{% endblock %}</title>
+    
+    <!-- Fav and touch icons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="#">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="#">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="#">
+    <link rel="apple-touch-icon-precomposed" href="#">
+    <link rel="shortcut icon" href="#">
+    
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <!-- Fontawesome -->
+    <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+    <!-- Flaticons -->
+    <link href="{% static 'css/font/flaticon.css' %}" rel="stylesheet">
+    <!-- Swiper Slider -->
+    <link href="{% static 'css/swiper.min.css' %}" rel="stylesheet">
+    <!-- Range Slider -->
+    <link href="{% static 'css/ion.rangeSlider.min.css' %}" rel="stylesheet">
+    <!-- magnific popup -->
+    <link href="{% static 'css/magnific-popup.css' %}" rel="stylesheet">
+    <!-- Nice Select -->
+    <link href="{% static 'css/nice-select.css' %}" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <!-- Custom Responsive -->
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&amp;display=swap" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
+    <style>
+        .user-details {
+            position: relative;
+        }
+        .user-details:hover .user-dropdown,
+        .user-details.active .user-dropdown {
+            display: block !important;
+        }
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            min-width: 140px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+   <!-- Navigation -->
+<div class="header">
+    <header class="full-width">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 mainNavCol d-flex align-items-center justify-content-between">
+                    
+                    <!-- logo -->
+                    <div class="logo mainNavCol" style="margin-left: 20px;">
+                        <a href="{% url 'home' %}">
+                            <img src="{% static 'img/logo/logo.png' %}" class="img-fluid" alt="Wok N' Roll Egyptian Food Delivery Logo">
+                        </a>
+                    </div>
+                    <!-- logo -->
+
+                    <!-- Right Side Menu -->
+                    <div class="right-side fw-700 mainNavCol d-flex align-items-center ms-auto">
+                        
+                        <!-- Order Now -->
+                        <div class="gem-points me-3">
+                            <a href="{% url "menu" %}"  > 
+                                <i class="fas fa-concierge-bell"></i>
+                                <span>Order Now</span>
+                            </a> 
+                        </div>
+
+                        <!-- Pages menu removed -->
+
+                        <!-- Mobile Search -->
+                        <div class="mobile-search me-3">
+                            <a href="#" data-toggle="modal" data-target="#search-box"> 
+                                <i class="fas fa-search"></i>
+                            </a>
+                        </div>
+
+                        <!-- User Account -->
+                        <div class="user-details p-relative">
+                            {% if request.user.is_authenticated %}
+                                <a href="#" class="text-light-white fw-500 d-flex align-items-center">
+                                    {% if request.user.profile and request.user.profile.image %}
+                                        <img src="{{ request.user.profile.image.url }}" alt="userimg" class="rounded-circle me-2" style="width:40px; height:40px; object-fit:cover;">
+                                    {% else %}
+                                        <img src="{% static 'img/user/default-avatar.png' %}" alt="userimg" class="rounded-circle me-2" style="width:40px; height:40px; object-fit:cover;">
+                                    {% endif %}
+                                    <span>{{ request.user.first_name|default:request.user.username }}</span>
+                                </a>
+                                <div class="user-dropdown text-center">
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 10px;">
+                                            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #dc3545; background: none; border: none; cursor: pointer; padding: 0;">
+                                                    <i class="fa-solid fa-right-from-bracket" style="font-size: 28px; margin-bottom: 5px;"></i>
+                                                    <span>Logout</span>
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <a href="{% url 'accounts:profile' %}" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #007bff;">
+                                                <i class="fa-solid fa-user" style="font-size: 28px; margin-bottom: 5px;"></i>
+                                                <span>My Profile</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            {% else %}
+                                <a href="#" class="text-light-white fw-500 d-flex align-items-center">
+                                    <i class="fa-solid fa-user-circle" style="font-size: 32px; color: #dc3545;"></i>
+                                </a>
+                                <div class="user-dropdown text-center">
+                                    <ul style="list-style: none; padding: 0;">
+                                        <li style="margin-bottom: 10px;">
+                                            <a href="{% url 'accounts:signup' %}" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #28a745; font-weight: 600;">
+                                                <i class="fa-solid fa-user-plus" style="font-size: 28px; margin-bottom: 5px;"></i>
+                                                <span>Sign Up</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="{% url 'login' %}" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #007bff;">
+                                                <i class="fa-solid fa-right-to-bracket" style="font-size: 28px; margin-bottom: 5px;"></i>
+                                                <span>Login</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div> <!-- End right-side -->
+                </div> <!-- End mainNavCol -->
+            </div>
+        </div>
+    </header>
+</div>
+<!-- Navigation -->
+
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        <!-- المحتوى الرئيسي سيتم إدراجه هنا -->
+        {% endblock %}
+    </main>
+
+    <!-- footer -->
+    <div class="footer-top section-padding bg-black">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-2 col-sm-4 col-6 mb-sm-20">
+                    <div class="icon-box"> <span class="text-light-green"><i class="flaticon-credit-card-1"></i></span>
+                        <span class="text-custom-white">100% Payment<br>Secured</span>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-sm-20">
+                    <div class="icon-box"> <span class="text-light-green"><i class="flaticon-wallet-1"></i></span>
+                        <span class="text-custom-white">Support lots<br> of Payments</span>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6 mb-sm-20">
+                    <div class="icon-box"> <span class="text-light-green"><i class="flaticon-help"></i></span>
+                        <span class="text-custom-white">24 hours / 7 days<br>Support</span>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="icon-box"> <span class="text-light-green"><i class="flaticon-truck"></i></span>
+                        <span class="text-custom-white">Free Delivery<br>with $50</span>
+                    </div>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="icon-box"> <span class="text-light-green"><i class="flaticon-guarantee"></i></span>
+                        <span class="text-custom-white">Best Price<br>Guaranteed</span>
+                    </div>
+                </div>
+              
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="section-padding bg-light-theme pt-0 u-line bg-black">
+        <div class="u-line instagram-slider swiper-container">
+            <ul class="hm-list hm-instagram swiper-wrapper">
+                <li class="swiper-slide">
+                    <img src="{% static '/img/photo3.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/photo4.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/photo5.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/photo6.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/restaurants/250x200/insta-5.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/restaurants/250x200/insta-4.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/photo8.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+                <li class="swiper-slide">
+                    <img src="{% static '/img/photo7.jpg' %}" style="width:239px; height:191px; object-fit:cover;" alt="instagram"></a>
+                </li>
+            </ul>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl col-lg-4 col-md-4 col-sm-6">
+                    <div class="footer-contact">
+                        <h6 class="text-custom-white">Need Help</h6>
+                        <ul>
+                            <li class="fw-600"><span class="text-light-white">Call Us</span> <a href="tel:" class="text-custom-white">+(347) 123 456 789</a>
+                            </li>
+                            <li class="fw-600"><span class="text-light-white">Email Us</span> <a href="mailto:" class="text-custom-white">demo@domain.com</a>
+                            </li>
+                            <li class="fw-600"><span class="text-light-white">Join our twitter</span> <a href="#" class="text-custom-white">@munchbox</a>
+                            </li>
+                            <li class="fw-600"><span class="text-light-white">Join our instagram</span> <a href="#" class="text-custom-white">@munchbox</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl col-lg-4 col-md-4 col-sm-6">
+                    <div class="footer-links">
+                        <h6 class="text-custom-white">Get to Know Us</h6>
+                        <ul>
+                            <li><a href="#" class="text-light-white fw-600">About Us</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Blog</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Socialize</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Munchbox</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Perks</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl col-lg-4 col-md-4 col-sm-6">
+                    <div class="footer-links">
+                        <h6 class="text-custom-white">Let Us Help You</h6>
+                        <ul>
+                            <li><a href="#" class="text-light-white fw-600">Account Details</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Order History</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Find restaurant</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Login</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Track order</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl col-lg-4 col-md-4 col-sm-6">
+                    <div class="footer-links">
+                        <h6 class="text-custom-white">Doing Business</h6>
+                        <ul>
+                            <li><a href="#" class="text-light-white fw-600">Suggest an Idea</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Be a Partner restaurant</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Create an Account</a>
+                            </li>
+                            <li><a href="#" class="text-light-white fw-600">Help</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl col-lg-4 col-md-4 col-sm-6">
+                    <div class="footer-links">
+           
+                <div class="col-xl col-lg-4 col-md-4 col-sm-6">
+                    <div class="footer-contact">
+                        <h6 class="text-custom-white">Newsletter</h6>
+                        <form class="subscribe_form">
+                            <div class="input-group">
+                                <input type="text" class="form-control form-control-submit" name="email" placeholder="Enter your email">
+                                <span class="input-group-btn">
+                      <button class="btn btn-second btn-submit" type="button"><i class="fas fa-paper-plane"></i></button>
+                 </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="ft-social-media">
+                        <h6 class="text-center text-light-black">Follow us</h6>
+                        <ul>
+                            <li> <a href="https://www.facebook.com/share/16zeCetVC7/"><i class="fab fa-facebook-f"></i></a>
+                            </li>
+                            <li> <a href="https://x.com/AliGalal1992961?t=mgqFY7WKt1-EUy7YpPsXlg&s=09"><i class="fab fa-twitter"></i></a>
+                            </li>
+                            <li> <a href="https://www.instagram.com/mohmedgalal21/?__pwa=1"><i class="fab fa-instagram"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="copyright bg-black">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="payment-logo mb-md-20"> <span class="text-light-white fs-14 mr-3">We are accept</span>
+                        <div class="payemt-icon">
+                            <img src="{% static 'img/card-front.jpg' %}" alt="#">
+                            <img src="{% static 'img/visa.jpg' %}" alt="#">
+                            <img src="{% static 'img/amex-card-front.png' %}" alt="#">
+                            <img src="{% static 'img/mastercard.png'%}" alt="#">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center medewithlove align-self-center">
+                    
+                </div>
+                <div class="col-lg-4">
+                    <div class="copyright-text"> <span class="text-light-white"><a href="templateshub.net">Templates Hub</a> </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- footer -->
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="search-box" tabindex="-1" role="dialog" aria-labelledby="search-box" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Search</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Search for food...">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="modal fade" id="address-box" tabindex="-1" role="dialog" aria-labelledby="address-box" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Change Address</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Enter a new address">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <!-- jQuery -->
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <!-- Popper -->
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <!-- Bootstrap -->
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <!-- Range Slider -->
+    <script src="{% static 'js/ion.rangeSlider.min.js' %}"></script>
+    <!-- Swiper Slider -->
+    <script src="{% static 'js/swiper.min.js' %}"></script>
+    <!-- Nice Select -->
+    <script src="{% static 'js/jquery.nice-select.min.js' %}"></script>
+    <!-- magnific popup -->
+    <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+    <!-- Maps -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDnd9JwZvXty-1gHZihMoFhJtCXmHfeRQg"></script>
+    <!-- sticky sidebar -->
+    <script src="{% static 'js/sticksy.js' %}"></script>
+    <!-- Munch Box Js -->
+    <script src="{% static 'js/munchbox.js' %}"></script>
+    
+    <script>
+        document.querySelectorAll('.user-details > a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const userDetails = this.closest('.user-details');
+                userDetails.classList.toggle('active');
+                // Close other dropdowns
+                document.querySelectorAll('.user-details').forEach(ud => {
+                    if (ud !== userDetails) {
+                        ud.classList.remove('active');
+                    }
+                });
+            });
+        });
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-details')) {
+                document.querySelectorAll('.user-details').forEach(ud => {
+                    ud.classList.remove('active');
+                });
+            }
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

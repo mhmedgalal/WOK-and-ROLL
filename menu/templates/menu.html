@@ -1,0 +1,495 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+ <!-- Browse by category -->
+ <div class="most-popular section-padding">
+    <div class="container-fluid">
+        <div class="row">
+            <aside class="col-lg-3 mb-md-40">
+                <!-- Filter Sidebar -->
+<div class="filter-sidebar mb-4">
+    <div class="filter-header d-flex justify-content-between align-items-center mb-3">
+        <h5 class="m-0">Filters</h5>
+        <button class="btn btn-sm btn-outline-secondary" onclick="clearFilters()">Clear all</button>
+    </div>
+
+    <!-- Categories Filter -->
+    <div class="filter-section mb-4">
+        <h6 class="mb-3">Categories</h6>
+        <div class="category-list">
+            {% for cat in categories_with_count %}
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" value="{{ cat.category.id }}" 
+                       id="category{{ cat.category.id }}" name="category"
+                       {% if cat.category.id|stringformat:"s" in applied_filters.categories %}checked{% endif %}>
+                <label class="form-check-label d-flex justify-content-between" for="category{{ cat.category.id }}">
+                    {{ cat.category.name }}
+                    <span class="text-muted">({{ cat.count }})</span>
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Price Range Filter -->
+    <div class="filter-section mb-4">
+        <h6 class="mb-3">Price Range</h6>
+        <div class="price-range">
+            <div class="d-flex justify-content-between mb-2">
+                <button class="btn btn-sm btn-outline-secondary price-btn" data-min="0" data-max="100">Under 100 EGP</button>
+                <button class="btn btn-sm btn-outline-secondary price-btn" data-min="100" data-max="200">100-200 EGP</button>
+            </div>
+            <div class="d-flex justify-content-between">
+                <button class="btn btn-sm btn-outline-secondary price-btn" data-min="200" data-max="300">200-300 EGP</button>
+                <button class="btn btn-sm btn-outline-secondary price-btn" data-min="300" data-max="999999">300+ EGP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Best Sellers Filter -->
+    <div class="filter-section mb-4">
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="bestSellersOnly">
+            <label class="form-check-label" for="bestSellersOnly">
+                Best Sellers Only
+            </label>
+        </div>
+    </div>
+
+    <!-- Apply Filter Button -->
+    <div class="filter-actions">
+        <button type="button" class="btn btn-danger w-100 apply-filter" onclick="applyFilters()">
+            <i class="fas fa-filter me-2"></i> Apply Filters 
+        </button>
+    </div>
+</div>
+                <div class="advertisement-slider swiper-container p-relative h-auto mb-md-40">
+                    <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="testimonial-wrapper">
+                                    <div class="testimonial-box">
+                                        <div class="testimonial-img p-relative">
+                                            <a href="restaurant.html">
+                                                <img src="{% static 'img/blog/438x180/shop-1.jpg' %}" class="img-fluid full-width" alt="testimonial-img">
+                                            </a>
+                                            <div class="overlay">
+                                                <div class="brand-logo">
+                                                    <img src="{% static 'img/logo-4.jpg' %}" class="img-fluid" alt="logo">
+                                                </div>
+                                                <div class="add-fav text-success">
+                                                    <img src="{% static 'img/svg/013-heart-1.svg' %}" alt="tag">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-caption padding-15">
+                                            <p class="text-light-white text-uppercase no-margin fs-12">Featured</p>
+                                            <h5 class="fw-600"><a href="restaurant.html" class="text-light-black">GSA King Tomato Farm</a></h5>
+                                            <div class="testimonial-user-box">
+                                                <img src="{% static 'img/blog-details/40x40/user-1.png' %}" class="rounded-circle" alt="#">
+                                                <div class="testimonial-user-name">
+                                                    <p class="text-light-black fw-600">Sarra</p> <i class="fas fa-trophy text-black"></i><span class="text-light-black">Top Reviewer</span>
+                                                </div>
+                                            </div>
+                                            <div class="ratings"> <span class="text-yellow fs-16">
+                                                          <i class="fas fa-star"></i>
+                                                        </span>
+                                                                                <span class="text-yellow fs-16">
+                                                          <i class="fas fa-star"></i>
+                                                        </span>
+                                                                                <span class="text-yellow fs-16">
+                                                          <i class="fas fa-star"></i>
+                                                        </span>
+                                                                                <span class="text-yellow fs-16">
+                                                          <i class="fas fa-star"></i>
+                                                        </span>
+                                                                                <span class="text-yellow fs-16">
+                                                          <i class="fas fa-star"></i>
+                                                        </span>
+                                            </div>
+                                            <p class="text-light-black">Delivery was fast and friendly...</p>
+                                            <p class="text-light-white fw-100"><strong class="text-light-black fw-700">Local delivery: </strong> From $7.99 (4.0 mi)</p>
+                                            <a href="checkout.html" class="btn-second btn-submit">Order Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="testimonial-wrapper">
+                                    <div class="testimonial-box">
+                                        <div class="testimonial-img p-relative">
+                                            <a href="restaurant.html">
+                                                <img src="{% static 'img/blog/438x180/shop-2.jpg' %}" class="img-fluid full-width" alt="testimonial-img">
+                                            </a>
+                                            <div class="overlay">
+                                                <div class="brand-logo">
+                                                    <img src="{% static 'img/user/user-2.png' %}" class="img-fluid" alt="logo">
+                                                </div>
+                                                <div class="add-fav text-success"><img src="{% static 'img/svg/013-heart-1.svg' %}" alt="tag">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-caption padding-15">
+                                            <p class="text-light-white text-uppercase no-margin fs-12">Featured</p>
+                                            <h5 class="fw-600"><a href="restaurant.html" class="text-light-black">GSA King Tomato Farm</a></h5>
+                                            <div class="testimonial-user-box">
+                                                <img src="{% static 'img/blog-details/40x40/user-2.png' %}" class="rounded-circle" alt="#">
+                                                <div class="testimonial-user-name">
+                                                    <p class="text-light-black fw-600">Sarra</p> <i class="fas fa-trophy text-black"></i><span class="text-light-black">Top Reviewer</span>
+                                                </div>
+                                            </div>
+                                            <div class="ratings"> <span class="text-yellow fs-16">
+                                                  <i class="fas fa-star"></i>
+                                                </span>
+                                                                        <span class="text-yellow fs-16">
+                                                  <i class="fas fa-star"></i>
+                                                </span>
+                                                                        <span class="text-yellow fs-16">
+                                                  <i class="fas fa-star"></i>
+                                                </span>
+                                                                        <span class="text-yellow fs-16">
+                                                  <i class="fas fa-star"></i>
+                                                </span>
+                                                                        <span class="text-yellow fs-16">
+                                                  <i class="fas fa-star"></i>
+                                                </span>
+                                            </div>
+                                            <p class="text-light-black">Delivery was fast and friendly...</p>
+                                            <p class="text-light-white fw-100"><strong class="text-light-black fw-700">Local delivery: </strong> From $7.99 (4.0 mi)</p>
+                                            <a href="checkout.html" class="btn-second btn-submit">Order Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="testimonial-wrapper">
+                                    <div class="testimonial-box">
+                                        <div class="testimonial-img p-relative">
+                                            <a href="restaurant.html">
+                                                <img src="{% static 'img/blog/438x180/shop-2.jpg' %}" class="img-fluid full-width" alt="testimonial-img">
+                                            </a>
+                                            <div class="overlay">
+                                                <div class="brand-logo">
+                                                    <img src="{% static 'img/user/user-1.png' %}" class="img-fluid" alt="logo">
+                                                </div>
+                                                <div class="add-fav text-success"><img src="{% static 'img/svg/013-heart-1.svg' %}" alt="tag">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-caption padding-15">
+                                            <p class="text-light-white text-uppercase no-margin fs-12">Featured</p>
+                                            <h5 class="fw-600"><a href="restaurant.html" class="text-light-black">GSA King Tomato Farm</a></h5>
+                                            <div class="testimonial-user-box">
+                                                <img src="{% static 'img/blog-details/40x40/user-3.png' %}" class="rounded-circle" alt="#">
+                                                <div class="testimonial-user-name">
+                                                    <p class="text-light-black fw-600">Sarra</p> <i class="fas fa-trophy text-black"></i><span class="text-light-black">Top Reviewer</span>
+                                                </div>
+                                            </div>
+                                            <div class="ratings"> <span class="text-yellow fs-16">
+                                              <i class="fas fa-star"></i>
+                                            </span>
+                                                                    <span class="text-yellow fs-16">
+                                              <i class="fas fa-star"></i>
+                                            </span>
+                                                                    <span class="text-yellow fs-16">
+                                              <i class="fas fa-star"></i>
+                                            </span>
+                                                                    <span class="text-yellow fs-16">
+                                              <i class="fas fa-star"></i>
+                                            </span>
+                                                                    <span class="text-yellow fs-16">
+                                              <i class="fas fa-star"></i>
+                                            </span>
+                                            </div>
+                                            <p class="text-light-black">Delivery was fast and friendly...</p>
+                                            <p class="text-light-white fw-100"><strong class="text-light-black fw-700">Local delivery: </strong> From $7.99 (4.0 mi)</p>
+                                            <a href="checkout.html" class="btn-second btn-submit">Order Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <!-- Add Arrows -->
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </aside>
+            <div class="col-lg-9 browse-cat border-0">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="section-header-left">
+                            <h3 class="text-light-black header-title title-2">Browse by Category <small></small></h3>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                    <div class="category-slider swiper-container">
+                        <div class="swiper-wrapper">
+                            {% for category in categories %}
+                            <div class="swiper-slide">
+                                <a href="javascript:void(0)" onclick="filterByCategory({{ category.id }})" class="categories">
+                                    <div class="icon text-custom-white bg-light-green">
+                                        {% if category.name == 'Noodles' %}
+                                            <img src="{% static 'img/restaurants/125x125/cuisine-4.jpg' %}" class="rounded-circle" alt="{{ category.name }}">
+                                        {% elif category.name == 'Chicken' %}
+                                            <img src="{% static 'img/Chicken.png' %}" class="rounded-circle" alt="{{ category.name }}">
+                                        {% elif category.name == 'Burgers' %}
+                                            <img src="{% static 'img/cuisine-8.jpg' %}" class="rounded-circle" alt="{{ category.name }}">
+                                        {% elif category.name == 'Sauces' %}
+                                            <img src="{% static 'img/sauces.png' %}" class="rounded-circle" alt="{{ category.name }}">
+                                        {% else %}
+                                            <img src="{% static 'img/logo/logo.png'%}" class="rounded-circle" alt="{{ category.name }}">
+                                        {% endif %}
+                                    </div> 
+                                    <span class="text-light-black cat-name">{{ category.name }}</span>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <!-- Add Arrows -->
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                    </div>
+                        <div class="sort-tag-filter padding-15">
+                            
+                            </div>
+              
+                            </div>
+                        </div>
+                        {% for m in menus %}
+<div class="card mb-4">
+    <div class="row g-0">
+        <!-- صورة المنتج -->
+        <div class="col-md-4">
+            <div class="position-relative h-100">
+                {% if m.image %}
+                    <img src="{{ m.image.url }}" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="{{ m.name }}">
+                {% else %}
+                    <img src="{% static 'img/restaurants/90x90/shop-3.jpg' %}" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="#">
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- تفاصيل المنتج -->
+        <div class="col-md-8">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h4 class="card-title fw-bold"><a href="{% url 'menu_detail' m.id %}" class="text-dark">{{ m.name }}</a></h4>
+                        <p class="text-muted mb-2">{{ m.category.name }}</p>
+                        {% if m.description %}
+                            <p class="card-text">{{ m.description }}</p>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- السعر -->
+                    <div class="text-end">
+                        <h3 class="text-danger fw-bold mb-0">{{ m.price }} EGP</h3>
+                       
+                    </div>
+                </div>
+                
+                <!-- الأزرار -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <button class="btn btn-danger btn-lg flex-grow-1 me-2">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Add to Cart
+                    </button>
+                    <button class="btn btn-lg favorite-btn {% if request.user.is_authenticated and m in request.user.profile.favorites.all %}btn-danger{% else %}btn-outline-danger{% endif %}" data-menu-id="{{ m.id }}" data-url="{% if request.user.is_authenticated %}{% url 'accounts:toggle_favorite' m.id %}{% else %}#{% endif %}" data-authenticated="{% if request.user.is_authenticated %}1{% else %}0{% endif %}" aria-pressed="{% if request.user.is_authenticated and m in request.user.profile.favorites.all %}true{% else %}false{% endif %}" title="Add to favorites">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+                        
+<!-- Browse by category -->
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+function applyFilters() {
+    // Create form element
+    const form = document.createElement('form');
+    form.method = 'GET';
+    form.action = '';
+
+    // Add selected categories
+    document.querySelectorAll('input[name="category"]:checked').forEach(checkbox => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'category';
+        input.value = checkbox.value;
+        form.appendChild(input);
+    });
+
+    // Add price range
+    const activePrice = document.querySelector('.price-btn.active');
+    if (activePrice) {
+        const minPrice = document.createElement('input');
+        minPrice.type = 'hidden';
+        minPrice.name = 'min_price';
+        minPrice.value = activePrice.dataset.min;
+        form.appendChild(minPrice);
+
+        const maxPrice = document.createElement('input');
+        maxPrice.type = 'hidden';
+        maxPrice.name = 'max_price';
+        maxPrice.value = activePrice.dataset.max;
+        form.appendChild(maxPrice);
+    }
+
+    // Add best sellers
+    if (document.getElementById('bestSellersOnly').checked) {
+        const bestSellers = document.createElement('input');
+        bestSellers.type = 'hidden';
+        bestSellers.name = 'best_sellers';
+        bestSellers.value = 'true';
+        form.appendChild(bestSellers);
+    }
+
+    // Submit form
+    document.body.appendChild(form);
+    form.submit();
+}
+
+// Price button click handler
+document.querySelectorAll('.price-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('.price-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// Clear all filters
+function clearFilters() {
+    document.querySelectorAll('input[name="category"]').forEach(input => input.checked = false);
+    document.querySelectorAll('.price-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('bestSellersOnly').checked = false;
+    window.location.href = window.location.pathname;
+}
+
+// Filter by category when clicking on category image
+function filterByCategory(categoryId) {
+    // Uncheck all categories first
+    document.querySelectorAll('input[name="category"]').forEach(input => input.checked = false);
+    
+    // Check the selected category
+    const checkbox = document.querySelector(`input[name="category"][value="${categoryId}"]`);
+    if (checkbox) {
+        checkbox.checked = true;
+    }
+    
+    // Clear other filters
+    document.querySelectorAll('.price-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('bestSellersOnly').checked = false;
+    
+    // Apply the filter
+    applyFilters();
+}
+
+// Mark active filters on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Mark selected categories
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    // Categories
+    urlParams.getAll('category').forEach(categoryId => {
+        const checkbox = document.querySelector(`input[name="category"][value="${categoryId}"]`);
+        if (checkbox) checkbox.checked = true;
+    });
+
+    // Price range
+    const minPrice = urlParams.get('min_price');
+    const maxPrice = urlParams.get('max_price');
+    if (minPrice && maxPrice) {
+        const priceBtn = document.querySelector(`.price-btn[data-min="${minPrice}"][data-max="${maxPrice}"]`);
+        if (priceBtn) priceBtn.classList.add('active');
+    }
+
+    // Best sellers
+    if (urlParams.get('best_sellers') === 'true') {
+        document.getElementById('bestSellersOnly').checked = true;
+    }
+});
+
+// Favorite toggle handler
+const loginUrl = "{% url 'login' %}";
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            // Does this cookie string begin with the name we want?
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+document.querySelectorAll('.favorite-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const auth = this.dataset.authenticated;
+        const url = this.dataset.url;
+        const menuId = this.dataset.menuId;
+
+        // If user is not authenticated, redirect to login with next
+        if (auth !== '1') {
+            const next = encodeURIComponent(window.location.pathname + window.location.search);
+            window.location.href = `${loginUrl}?next=${next}`;
+            return;
+        }
+
+        if (!url || url === '#') return;
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({ menu_id: menuId })
+        })
+        .then(r => {
+            if (!r.ok) throw new Error('Network response was not ok');
+            return r.json();
+        })
+        .then(data => {
+            // API returns { favorited: true/false }
+            if (data.favorited) {
+                btn.classList.remove('btn-outline-danger');
+                btn.classList.add('btn-danger');
+                btn.setAttribute('aria-pressed', 'true');
+            } else {
+                btn.classList.remove('btn-danger');
+                btn.classList.add('btn-outline-danger');
+                btn.setAttribute('aria-pressed', 'false');
+            }
+            // Update any favorite counters on the page if present
+            if (data.favorites_count !== undefined) {
+                // update element with id favorites-count
+                const el = document.getElementById('favorites-count');
+                if (el) el.textContent = data.favorites_count;
+                // update any elements with class favorites-count
+                document.querySelectorAll('.favorites-count').forEach(e => e.textContent = data.favorites_count);
+            }
+        })
+        .catch(err => {
+            console.error('Favorite toggle error', err);
+        });
+    });
+});
+</script>
+{% endblock %}

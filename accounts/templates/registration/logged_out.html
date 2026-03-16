@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container-fluid" style="min-height: 70vh; background: #f8f9fa;">
+  <div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm" style="border-radius:14px; padding:28px;">
+        <h3 class="text-center mb-3" style="color:#dc3545; font-weight:700;">You are logged out</h3>
+        <p class="text-center text-muted mb-3">You have successfully signed out of your account.</p>
+        <div class="text-center mt-3">
+          <a href="{% url 'login' %}" class="btn btn-lg" style="background: linear-gradient(135deg, #dc3545 0%, #1a1a1a 100%); color:#fff; border-radius:10px; font-weight:600;">Sign in again</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

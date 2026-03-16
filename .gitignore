@@ -1,0 +1,28 @@
+venv/
+env/
+db.sqlite3
+__pycache__/
+*.pyc
+.env
+media/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Django
+*.log
+local_settings.py
